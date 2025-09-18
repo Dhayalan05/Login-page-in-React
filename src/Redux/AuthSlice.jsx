@@ -1,52 +1,28 @@
-import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import axios from "axios";
-
-
-export const loginUser = createAsyncThunk(
-  "auth/loginUser",
-  async ({ username, password }, { rejectWithValue }) => {
-    try {
-      
-      const response = await axios.post("https://hastin-container.com/staging/app/auth/login", {
-        username,
-        password,
-      });
-
-      return response.data; 
-    } catch (error) {
-      return rejectWithValue(error.response?.data || "Something went wrong");
-    }
-  }
-);
+import { createSlice } from '@reduxjs/toolkit';
 
 const authSlice = createSlice({
-  name: "auth",
+  name: 'auth',
   initialState: {
-    user: null,      
-    loading: false, 
-    error: null,     
+    username: '',
+    password: '',
+    isAuthenticated: false,
+    error: '',
   },
   reducers: {
-    logout: (state) => {
-      state.user = null;
+    login: (state, action) => {
+      const { username, password } = action.payload;
+      if (username === 'ebrain' && password === 'Ji#993te') {
+        state.isAuthenticated = true;
+        state.error = '';
+      } else {
+        state.error = 'Invalid credentials';
+      }
     },
-  },
-  extraReducers: (builder) => {
-    builder
-      .addCase(loginUser.pending, (state) => {
-        state.loading = true;
-        state.error = null;
-      })
-      .addCase(loginUser.fulfilled, (state, action) => {
-        state.loading = false;
-        state.user = action.payload; 
-      })
-      .addCase(loginUser.rejected, (state, action) => {
-        state.loading = false;
-        state.error = action.payload;
-      });
+    logout: (state) => {
+      state.isAuthenticated = false;
+    },
   },
 });
 
-export const { logout } = authSlice.actions;
+export const { login, logout } = authSlice.actions;
 export default authSlice.reducer;

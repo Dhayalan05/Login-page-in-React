@@ -10,13 +10,14 @@ import store from './Redux/Store';
 
 
 
+
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
-    <Provider store={store}>
-      <BrowserRouter>
+    
+      <Provider store={store}>
        <App/>
-      </BrowserRouter>
-    </Provider>
+     </Provider>
+   
   
    
  

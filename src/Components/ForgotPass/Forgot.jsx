@@ -3,6 +3,9 @@ import { Link } from "react-router-dom";
 
 
 function Forgot() {
+
+   
+
   return (
     <div className="d-flex justify-content-center align-items-center vh-100 bg-light">
       <div className="card p-4 shadow" style={{ width: "400px" }}>
@@ -15,8 +18,7 @@ function Forgot() {
               type="email"
               className="form-control"
               placeholder="email"
-              required
-            />
+              required/>
           </div>
 
           <button type="submit" className="btn btn-primary w-100">
